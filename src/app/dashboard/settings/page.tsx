@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
-import { FiSave, FiPlus, FiTrash2, FiBuilding } from 'react-icons/fi';
+import { FiSave, FiPlus, FiTrash2, FiBriefcase } from 'react-icons/fi';
 import { STATE_CODES } from '@/lib/gst';
 import styles from './settings.module.css';
 
@@ -153,7 +153,7 @@ export default function SettingsPage() {
 
             {isNew && (
                 <div className={styles.setupBanner}>
-                    <FiBuilding size={24} />
+                    <FiBriefcase size={24} />
                     <div>
                         <strong>Welcome! Let&apos;s set up your organization</strong>
                         <p>Fill in your business details to start creating invoices</p>
