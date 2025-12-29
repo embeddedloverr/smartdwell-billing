@@ -1,0 +1,305 @@
+.mobileToggle {
+    display: none;
+    position: fixed;
+    top: var(--space-4);
+    left: var(--space-4);
+    z-index: calc(var(--z-fixed) + 10);
+    width: 44px;
+    height: 44px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-xl);
+    color: var(--text-primary);
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--bg-overlay);
+    z-index: var(--z-fixed);
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: var(--sidebar-width);
+    background: var(--bg-primary);
+    border-right: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    z-index: calc(var(--z-fixed) + 5);
+    transition: width var(--transition-slow), transform var(--transition-slow);
+    overflow: hidden;
+}
+
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed-width);
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-6) var(--space-4);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.logoIcon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+    color: white;
+    font-size: var(--text-xl);
+    font-weight: 700;
+    border-radius: var(--radius-lg);
+}
+
+.logoText {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+/* Navigation */
+.nav {
+    flex: 1;
+    padding: var(--space-4) var(--space-2);
+    overflow-y: auto;
+}
+
+.navItem {
+    margin-bottom: var(--space-1);
+}
+
+.navLink {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-3) var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.navLink:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.navLink.active {
+    background: linear-gradient(135deg, var(--primary-50), var(--primary-100));
+    color: var(--primary-700);
+}
+
+.navIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-lg);
+    min-width: 24px;
+}
+
+.navLabel {
+    flex: 1;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.navArrow {
+    display: flex;
+    align-items: center;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+/* Children */
+.navChildren {
+    margin-left: calc(var(--space-6) + 24px);
+    padding: var(--space-1) 0;
+}
+
+.navChildLink {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--text-tertiary);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.navChildLink:hover {
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+}
+
+.navChildLink.active {
+    color: var(--primary-600);
+    font-weight: 500;
+}
+
+/* User Section */
+.userSection {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-top: 1px solid var(--border-light);
+}
+
+.userInfo {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    overflow: hidden;
+}
+
+.userAvatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-100), var(--secondary-100));
+    color: var(--primary-700);
+    font-size: var(--text-base);
+    font-weight: 600;
+    border-radius: var(--radius-full);
+}
+
+.userDetails {
+    flex: 1;
+    overflow: hidden;
+}
+
+.userName {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.userRole {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    text-transform: capitalize;
+}
+
+.logoutBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.logoutBtn:hover {
+    background: var(--error-50);
+    color: var(--error-500);
+}
+
+/* Collapse Toggle */
+.collapseBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: var(--space-3);
+    background: var(--bg-secondary);
+    border: none;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.collapseBtn:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+/* Collapsed State */
+.sidebar.collapsed .logoText,
+.sidebar.collapsed .navLabel,
+.sidebar.collapsed .navArrow,
+.sidebar.collapsed .navChildren,
+.sidebar.collapsed .userDetails {
+    display: none;
+}
+
+.sidebar.collapsed .navLink {
+    justify-content: center;
+}
+
+.sidebar.collapsed .userSection {
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.sidebar.collapsed .userInfo {
+    justify-content: center;
+}
+
+.sidebar.collapsed .logoutBtn {
+    width: 100%;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .mobileToggle {
+        display: flex;
+    }
+
+    .overlay {
+        display: block;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.mobileOpen {
+        transform: translateX(0);
+    }
+
+    .sidebar.collapsed {
+        width: var(--sidebar-width);
+    }
+
+    .collapseBtn {
+        display: none;
+    }
+}
